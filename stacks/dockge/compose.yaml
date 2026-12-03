@@ -1,0 +1,12 @@
+services:
+  dockge:
+    image: louislam/dockge:1
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:5001:5001'
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${DATA_DIR}/dockge:/app/data
+      - ${STACKS_DIR}:${STACKS_DIR}
+    environment:
+      DOCKGE_STACKS_DIR: ${STACKS_DIR}

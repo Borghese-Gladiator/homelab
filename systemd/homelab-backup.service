@@ -1,0 +1,7 @@
+[Unit]
+Description=Homelab encrypted backup
+After=docker.service network-online.target
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/opt/homelab/scripts/backup.sh

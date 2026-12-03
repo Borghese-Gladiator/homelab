@@ -1,0 +1,23 @@
+services:
+  beszel:
+    image: henrygd/beszel:latest
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:8090:8090'
+    volumes:
+      - ${DATA_DIR}/beszel:/beszel_data
+      - ${DATA_DIR}/beszel-socket:/beszel_socket
+  beszel-agent:
+    profiles: [agent]
+    image: henrygd/beszel-agent:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ${DATA_DIR}/beszel-agent:/var/lib/beszel-agent
+      - ${DATA_DIR}/beszel-socket:/beszel_socket
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      LISTEN: /beszel_socket/beszel.sock
+      HUB_URL: http://127.0.0.1:8090
+      TOKEN: ${BESZEL_TOKEN:-}
+      KEY: ${BESZEL_KEY:-}

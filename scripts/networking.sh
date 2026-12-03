@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/common.sh"
+tailscale serve --bg --https=443 2283
+tailscale serve --bg --https=8443 5001
+if [[ ${ENABLE_MONITORING:-false} == true ]]; then
+  tailscale serve --bg --https=8444 8090
+  tailscale serve --bg --https=8445 3001
+fi
+if [[ ${ENABLE_HOMEPAGE:-false} == true ]]; then
+  host=$(tailscale status --json | jq -er '.Self.DNSName | rtrimstr(".")')
+  envfile=$STACKS_DIR/homepage/.env
+  sed -i '/^HOMEPAGE_ALLOWED_HOSTS=/d' "$envfile"
+  printf 'HOMEPAGE_ALLOWED_HOSTS=%s:8446,localhost:3000\n' "$host" >> "$envfile"
+  compose homepage up -d
+  tailscale serve --bg --https=8446 3000
+fi
+tailscale serve status
