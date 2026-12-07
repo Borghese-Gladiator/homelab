@@ -4,8 +4,8 @@ install -d -m 0750 "$STACKS_DIR" "$DATA_DIR"
 bash "$ROOT/stacks/immich/prepare.sh"
 compose immich up -d
 stacks=(dockge)
-[[ ${ENABLE_MONITORING:-false} == true ]] && stacks+=(beszel uptime-kuma)
-[[ ${ENABLE_HOMEPAGE:-false} == true ]] && stacks+=(homepage)
+[[ ${ENABLE_MONITORING:-true} == true ]] && stacks+=(beszel uptime-kuma)
+[[ ${ENABLE_HOMEPAGE:-true} == true ]] && stacks+=(homepage)
 for stack in "${stacks[@]}"; do
   dir=$STACKS_DIR/$stack
   install -d -m 0750 "$dir"
