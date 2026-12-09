@@ -3,7 +3,7 @@
 - Apps:
     - Immich:
         icon: immich.svg
-        href: https://{{HOMEPAGE_VAR_TS_HOST}}/
+        href: https://{{HOMEPAGE_VAR_TS_HOST}}:8446
         description: Photos and videos
 - Admin:
     - Dockge:
