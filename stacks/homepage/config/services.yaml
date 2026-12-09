@@ -1,5 +1,21 @@
-- Home:
+# {{HOMEPAGE_VAR_TS_HOST}} is filled in from the container env, which
+# scripts/networking.sh sets to this machine's Tailscale MagicDNS name.
+- Apps:
     - Immich:
+        icon: immich.svg
+        href: https://{{HOMEPAGE_VAR_TS_HOST}}/
         description: Photos and videos
+- Admin:
     - Dockge:
+        icon: dockge.svg
+        href: https://{{HOMEPAGE_VAR_TS_HOST}}:8443
         description: Container management
+- Monitoring:
+    - Beszel:
+        icon: beszel.svg
+        href: https://{{HOMEPAGE_VAR_TS_HOST}}:8444
+        description: Server resource stats
+    - Uptime Kuma:
+        icon: uptime-kuma.svg
+        href: https://{{HOMEPAGE_VAR_TS_HOST}}:8445
+        description: Service uptime

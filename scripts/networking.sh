@@ -9,7 +9,7 @@ fi
 if [[ ${ENABLE_HOMEPAGE:-true} == true ]]; then
   host=$(tailscale status --json | jq -er '.Self.DNSName | rtrimstr(".")')
   envfile=$STACKS_DIR/homepage/.env
-  sed -i '/^HOMEPAGE_ALLOWED_HOSTS=/d' "$envfile"
+  sed -i '/^HOMEPAGE_ALLOWED_HOSTS=/d;/^HOMEPAGE_VAR_TS_HOST=/d' "$envfile"
   printf 'HOMEPAGE_ALLOWED_HOSTS=%s:8446,localhost:3000\n' "$host" >> "$envfile"
   compose homepage up -d
   tailscale serve --bg --https=8446 3000
