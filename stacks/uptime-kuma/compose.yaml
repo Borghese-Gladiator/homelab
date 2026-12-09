@@ -2,7 +2,11 @@ services:
   uptime-kuma:
     image: louislam/uptime-kuma:2
     restart: unless-stopped
-    ports:
-      - '127.0.0.1:3001:3001'
+    # Host network so monitors can use 127.0.0.1:<port> to reach other stacks.
+    # Bind to loopback only; tailscale serve publishes it on the tailnet.
+    network_mode: host
+    environment:
+      UPTIME_KUMA_HOST: 127.0.0.1
+      UPTIME_KUMA_PORT: '3001'
     volumes:
       - ${DATA_DIR}/uptime-kuma:/app/data
