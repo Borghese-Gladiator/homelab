@@ -19,3 +19,19 @@ for stack in "${stacks[@]}"; do
   compose "$stack" config --quiet
   compose "$stack" up -d
 done
+
+# Beszel agent: needs the hub's key/token, which only exist after the hub's first run.
+if [[ ${ENABLE_MONITORING:-true} == true ]]; then
+  envfile=$STACKS_DIR/beszel/.env
+  if [[ -n ${BESZEL_KEY:-} && -n ${BESZEL_TOKEN:-} ]]; then
+    sed -i '/^BESZEL_KEY=/d;/^BESZEL_TOKEN=/d' "$envfile"
+    printf 'BESZEL_KEY="%s"
+BESZEL_TOKEN=%s
+' "$BESZEL_KEY" "$BESZEL_TOKEN" >> "$envfile"
+  fi
+  if grep -q '^BESZEL_KEY=' "$envfile" && grep -q '^BESZEL_TOKEN=' "$envfile"; then
+    compose beszel --profile agent up -d
+  else
+    log 'Beszel agent NOT started: set BESZEL_KEY and BESZEL_TOKEN in config.env (copy from Beszel UI > Add System), then re-run deploy.sh'
+  fi
+fi
