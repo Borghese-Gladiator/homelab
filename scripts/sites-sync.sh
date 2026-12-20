@@ -16,11 +16,12 @@ compose_new=$(mktemp); trap 'rm -f "$compose_new"' EXIT
 printf 'services:\n' > "$compose_new"
 declare -A seen_name seen_port want
 count=0
-while read -r name image cport hport extra; do
+while read -r name image cport hport icon extra; do
   [[ -z $name || $name == \#* ]] && continue
-  [[ -z $extra && -n $hport ]] || { echo "sites.conf: bad line for '$name' (need 4 fields)" >&2; exit 1; }
+  [[ -z $extra && -n $hport ]] || { echo "sites.conf: bad line for '$name' (need 4 or 5 fields)" >&2; exit 1; }
   [[ $name =~ ^[a-z0-9-]+$ ]] || { echo "sites.conf: invalid name '$name'" >&2; exit 1; }
   [[ $image =~ ^[A-Za-z0-9./:@_-]+$ ]] || { echo "sites.conf: invalid image '$image'" >&2; exit 1; }
+  [[ -z $icon || $icon =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "sites.conf: invalid icon '$icon' ($name)" >&2; exit 1; }
   [[ $cport =~ ^[0-9]+$ && $hport =~ ^[0-9]+$ ]] || { echo "sites.conf: ports must be numbers ($name)" >&2; exit 1; }
   [[ -z ${seen_name[$name]:-} && -z ${seen_port[$hport]:-} ]] || { echo "sites.conf: duplicate name or host port ($name)" >&2; exit 1; }
   seen_name[$name]=1; seen_port[$hport]=1; want[$name]=1; count=$((count+1))
