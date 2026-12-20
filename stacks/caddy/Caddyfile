@@ -7,7 +7,7 @@
 	auto_https off
 }
 
-http://127.0.0.1:8080 {
+:8080 {
 	bind 127.0.0.1
 	import /etc/caddy/sites.d/*.caddy
 	# Everything else is Homepage.

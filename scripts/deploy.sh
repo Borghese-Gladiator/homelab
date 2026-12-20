@@ -27,6 +27,8 @@ for stack in "${stacks[@]}"; do
   fi
   compose "$stack" config --quiet
   compose "$stack" up -d
+  # Caddyfile is a bind mount; reload so edits take effect without a restart.
+  if [[ $stack == caddy ]]; then compose caddy exec -T caddy caddy reload --config /etc/caddy/Caddyfile || true; fi
 done
 
 # Beszel agent: needs the hub's key/token, which only exist after the hub's first run.
