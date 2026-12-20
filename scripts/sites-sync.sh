@@ -31,7 +31,7 @@ while read -r name image cport hport extra; do
     ports:
       - '127.0.0.1:$hport:$cport'
 YAML
-  printf '%s\nhandle_path /%s/* {\n\treverse_proxy 127.0.0.1:%s\n}\n' "$marker" "$name" "$hport" > "$snip/$name.caddy.new"
+  printf '%s\nredir /%s /%s/ 308\nhandle_path /%s/* {\n\treverse_proxy 127.0.0.1:%s\n}\n' "$marker" "$name" "$name" "$name" "$hport" > "$snip/$name.caddy.new"
   mv "$snip/$name.caddy.new" "$snip/$name.caddy"
 done < "$conf"
 
@@ -52,6 +52,8 @@ else
   compose sites pull
   compose sites up -d --remove-orphans
 fi
+
+bash "$ROOT/scripts/homepage-links.sh"
 
 if [[ -n $(compose caddy ps --status running -q 2>/dev/null) ]]; then
   compose caddy exec -T caddy caddy reload --config /etc/caddy/Caddyfile

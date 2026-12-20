@@ -19,7 +19,7 @@ for stack in "${stacks[@]}"; do
     # Seed missing config files; services.yaml is repo-owned and always refreshed.
     install -d -m 0755 "$dir/config"
     cp -n "$ROOT"/stacks/homepage/config/*.yaml "$dir/config/"
-    cp -f "$ROOT/stacks/homepage/config/services.yaml" "$dir/config/services.yaml"
+    bash "$ROOT/scripts/homepage-links.sh"
   fi
   if [[ $stack == caddy ]]; then
     install -d -m 0755 "$dir/sites.d" "$DATA_DIR/caddy/data" "$DATA_DIR/caddy/config"
