@@ -1,0 +1,7 @@
+[Unit]
+Description=Sync custom sites from sites.conf
+After=docker.service network-online.target
+Requires=docker.service
+[Service]
+Type=oneshot
+ExecStart=/opt/homelab/scripts/sites-sync.sh

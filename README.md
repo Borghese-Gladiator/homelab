@@ -114,6 +114,7 @@ cd /opt/homelab
 | Deploy configuration changes | `sudo bash scripts/deploy.sh` |
 | Check server health | `sudo bash scripts/health-check.sh` |
 | Update an application | `sudo bash scripts/update.sh <stack>` |
+| Sync custom sites | `sudo bash scripts/sites-sync.sh` |
 | Run a backup | `sudo bash scripts/backup.sh` |
 | Enable scheduled backups | `sudo bash scripts/enable-backups.sh` |
 | Restore backup files | `sudo bash scripts/restore.sh` |
@@ -173,5 +174,6 @@ Backups must include both Immich's media files and its database.
 - [Server setup](docs/setup.md)
 - [Networking and Tailscale](docs/networking.md)
 - [Backup configuration](docs/backups.md)
+- [Custom sites](docs/sites.md)
 - [Disaster recovery](docs/disaster-recovery.md)
 - [Optional Coolify setup](docs/coolify.md)
