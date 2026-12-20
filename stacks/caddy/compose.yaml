@@ -1,0 +1,12 @@
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    # Host network so it can reach loopback-bound sites. Listens on 127.0.0.1:8080
+    # only; `tailscale serve` provides tailnet HTTPS on 443 in front of it.
+    network_mode: host
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./sites.d:/etc/caddy/sites.d:ro
+      - ${DATA_DIR}/caddy/data:/data
+      - ${DATA_DIR}/caddy/config:/config

@@ -12,7 +12,7 @@ if [[ ${ENABLE_HOMEPAGE:-true} == true ]]; then
   sed -i '/^HOMEPAGE_ALLOWED_HOSTS=/d;/^HOMEPAGE_VAR_TS_HOST=/d' "$envfile"
   printf 'HOMEPAGE_ALLOWED_HOSTS=%s,localhost:3000\nHOMEPAGE_VAR_TS_HOST=%s\n' "$host" "$host" >> "$envfile"
   compose homepage up -d
-  # Homepage is the root URL (https://<host>/).
-  tailscale serve --bg --https=443 3000
 fi
+# Caddy is the root URL (https://<host>/): Homepage at /, custom sites at /<name>/.
+tailscale serve --bg --https=443 8080
 tailscale serve status

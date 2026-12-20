@@ -3,7 +3,7 @@ source "$(dirname "$0")/common.sh"
 install -d -m 0750 "$STACKS_DIR" "$DATA_DIR"
 bash "$ROOT/stacks/immich/prepare.sh"
 compose immich up -d
-stacks=(dockge)
+stacks=(dockge caddy)
 [[ ${ENABLE_MONITORING:-true} == true ]] && stacks+=(beszel uptime-kuma)
 [[ ${ENABLE_HOMEPAGE:-true} == true ]] && stacks+=(homepage)
 for stack in "${stacks[@]}"; do
@@ -20,6 +20,10 @@ for stack in "${stacks[@]}"; do
     install -d -m 0755 "$dir/config"
     cp -n "$ROOT"/stacks/homepage/config/*.yaml "$dir/config/"
     cp -f "$ROOT/stacks/homepage/config/services.yaml" "$dir/config/services.yaml"
+  fi
+  if [[ $stack == caddy ]]; then
+    install -d -m 0755 "$dir/sites.d" "$DATA_DIR/caddy/data" "$DATA_DIR/caddy/config"
+    cp "$ROOT/stacks/caddy/Caddyfile" "$dir/Caddyfile"
   fi
   compose "$stack" config --quiet
   compose "$stack" up -d

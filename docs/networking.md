@@ -3,7 +3,7 @@ Tailscale runs on the host independently of Docker. Enable MagicDNS and HTTPS
 certificates. Use `tailscale serve status` to see actual URLs. No public router
 port forwarding or Tailscale Funnel is needed.
 
-Ports: 443 Homepage (root URL); 8443 Dockge; 8444 Beszel; 8445 Uptime Kuma;
+Ports: 443 Caddy (Homepage at /, custom sites at /<name>/ via stacks/caddy/sites.d); 8443 Dockge; 8444 Beszel; 8445 Uptime Kuma;
 8446 Immich. The household is trusted to view every service, so no per-port
 grants are needed for them; keep TCP 22 limited to administrators. Review
 existing broad allow rules. Dockge's Docker socket is root-equivalent, and the
